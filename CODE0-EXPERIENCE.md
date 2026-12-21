@@ -1,43 +1,43 @@
 # Code0 development experience
 
-This log records work actually performed in the current CodeZero-assisted development session. The coding agent performed the listed code and command checks; the project owner has not yet independently reviewed the implementation. No user review or manual browser verification is claimed.
+This log records five real activities from the LostLink implementation. Code0/CodeZero assisted with planning, implementation, and automated checks. The project owner's manual verification is stated separately from tests run by the coding agent; no other manual workflow is claimed.
 
-## 1. Architecture and initial setup
+## 1. Project architecture and initial setup
 
-- **Development problem:** The checkout contained only a minimal README, so there was no application structure, package setup, or way to run a client and API together.
-- **How Code0 helped:** The work was planned in reviewable stages and the repository was inspected before the client/server workspace layout and run conventions were created.
-- **Reviewed and verified:** The agent reviewed the generated workspace structure and ran `npm install`, which completed and installed 431 packages.
-- **Changes after verification:** The first server test surfaced a duplicate email index warning; the duplicate schema index declaration was removed.
-- **Outcome:** The repository has separate Vite/React and Express/Mongoose workspaces. Installation also reported 15 dependency advisories; these still need a separate audit.
+- **Development problem:** The starting checkout had only a minimal README, without a client/server structure or run scripts.
+- **How Code0 helped:** It planned the work in stages and created the npm workspaces, Vite/React client shell, Express/Mongoose API shell, and shared environment setup.
+- **What I independently reviewed and verified:** I independently verified that the frontend and backend start and that the backend health endpoint responds.
+- **Changes made after verification:** The first server test exposed a duplicate Mongoose email-index warning. The duplicate index declaration was removed and the test suite rerun.
+- **Final outcome:** The project has separate client and server workspaces and a working health endpoint. `npm install` completed with 431 packages; its install-time vulnerability report is recorded in the README.
 
-## 2. Authentication and report API
+## 2. Authentication and session flow
 
-- **Development problem:** Public item discovery must coexist with private account data and owner-only report changes.
-- **How Code0 helped:** The implementation separated route validation, authentication middleware, controllers, models, and centralized error handling.
-- **Reviewed and verified:** The agent ran Supertest checks for input validation, missing authentication, malformed report IDs, duplicate account registration, login, report search/filter, edits, deletion, and unauthorized modifications.
-- **Changes after verification:** Duplicate-index noise was removed, request validation was tightened, and tests were expanded from unauthenticated checks to MongoDB-backed account/report workflows.
-- **Outcome:** The verified server suite covers the main auth/report workflows and does not return password hashes. Human security and code review remain outstanding.
+- **Development problem:** Users need secure accounts and a way to leave and return without exposing password hashes.
+- **How Code0 helped:** It implemented password hashing, JWT authentication, account/profile routes, and client-side session handling.
+- **What I independently reviewed and verified:** I independently tested user registration, logout, and a subsequent login.
+- **Changes made after verification:** Automated API coverage was added for duplicate registration and login, and API responses explicitly return public user fields only.
+- **Final outcome:** The registration/logout/login flow was manually verified by me. Password-hash handling and duplicate registration are covered by automated tests; I have not claimed a manual test of those cases.
 
-## 3. Deterministic matching engine
+## 3. Lost and found report workflow
 
-- **Development problem:** The product needs useful lost/found suggestions without external AI calls or nondeterministic scoring.
-- **How Code0 helped:** A standalone scoring service was implemented with explicit attribute weights and deterministic text/date comparisons.
-- **Reviewed and verified:** The agent checked perfect, partial, date-decayed, and unrelated score cases in unit tests and used the same matcher in match endpoints and dashboard statistics.
-- **Changes after verification:** Match results were constrained to open found reports in the lost report's category, ranked by score, and exposed with matching-attribute labels.
-- **Outcome:** The score is reproducible and explainable; it remains a suggestion and does not establish ownership.
+- **Development problem:** Community reports need to be searchable while edits, deletion, and resolution remain restricted to their creators.
+- **How Code0 helped:** It implemented report models, validation, search/filter endpoints, owner checks, report forms, and report detail/list pages.
+- **What I independently reviewed and verified:** I independently created a lost-item report. I have not manually verified the other report operations.
+- **Changes made after verification:** Supertest workflows were added for report search/filter, edits, deletion, unauthorized changes, and database-derived dashboard statistics.
+- **Final outcome:** Lost-report creation is manually verified by me. The additional report workflows have automated test coverage only.
 
-## 4. Claim ownership and recovery flow
+## 4. Smart matching and claim management
 
-- **Development problem:** Claimants need a private way to describe proof, and only the report owner should decide whether a claim succeeds.
-- **How Code0 helped:** Claim submissions and reviews were separated from report endpoints and guarded by report-owner checks.
-- **Reviewed and verified:** The agent tested valid claim submission, self-claim prevention, unauthorized review, owner approval and report resolution, and owner rejection without resolving the report.
-- **Changes after verification:** Approval closes the report and rejects other pending claims for the same report; duplicate claims are constrained by a compound database index.
-- **Outcome:** The primary claim lifecycle is covered by API tests. Manual UI walkthrough and human review have not yet been performed.
+- **Development problem:** Lost and found items need explainable suggestions, plus a controlled way for an owner to review a claim.
+- **How Code0 helped:** It implemented the deterministic weighted matcher and owner-authorized claim submission/review flow.
+- **What I independently reviewed and verified:** I have not manually verified the matching or claim workflows.
+- **Changes made after verification:** Automated cases cover perfect, partial, unrelated, and date-decayed match scores; claim submission; self-claim prevention; unauthorized review; approval and report resolution; and rejection without resolving the report.
+- **Final outcome:** Matching and claim behavior passed the automated backend suite. These results are not represented as manual verification.
 
-## 5. Responsive frontend and automated checks
+## 5. Validation, dependency review, and automated checks
 
-- **Development problem:** The requested experience spans several connected flows and must remain usable across mobile and desktop layouts.
-- **How Code0 helped:** Reusable layouts, form/card components, shared API/auth/toast contexts, loading and empty states, and route-based pages were added incrementally.
-- **Reviewed and verified:** The agent ran the client registration-validation test and Vite production build. It also ran the server suite against an isolated in-memory MongoDB.
-- **Changes after verification:** Filters gained status selection, inactive navigation badges were removed, report errors got a not-found state, and final UI controls were connected to actual routes/actions.
-- **Outcome:** Automated tests and the production client build pass. Browser screenshots and a live walkthrough against a configured MongoDB have not been performed.
+- **Development problem:** The assessment needs evidence that major API behavior and the client build are checked, and that setup risks are disclosed.
+- **How Code0 helped:** It added server/client tests and ran the planned checks, then documented their actual output and the install-time dependency warning.
+- **What I independently reviewed and verified:** My manual checks are limited to the startup, health, authentication, and lost-report actions listed above. I have not manually verified other UI/API workflows.
+- **Changes made after verification:** A Mongoose warning was corrected; README test results were kept distinct from manual checks; install-reported dependency vulnerabilities remain explicitly listed as unresolved.
+- **Final outcome:** The coding agent ran the server suite (15 tests passed), client suite (1 test passed), and production client build (succeeded). The install reported 15 vulnerabilities (6 moderate, 2 high, 7 critical); a package audit/fix remains outstanding.

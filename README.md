@@ -1,8 +1,10 @@
-# LostLink
+# LostLink — Lost & Found Management Platform
 
 **Lost Something? Let's Find It Together.**
 
-LostLink is a campus-focused lost-and-found application. People can post lost or found items, search community reports, see deterministic possible matches, and send ownership claims for the finder to review.
+**Frigga Cloud Labs · MERN Stack Technical Assessment**
+
+LostLink is a campus-focused lost-and-found application. Students and staff can report lost or found items, search community reports, see deterministic possible matches, and send ownership claims for the finder to review.
 
 ## Problem and solution
 
@@ -22,10 +24,13 @@ Lost property is often reported in disconnected chats, office desks, or noticebo
 
 | Area | Stack |
 |---|---|
-| Client | React 18, Vite, JavaScript, Tailwind CSS, React Router, Axios, Lucide, Framer Motion |
-| Server | Node.js, Express, JWT, bcryptjs, Zod, Helmet, express-rate-limit |
+| MERN core | MongoDB, Express 4, React 18, Node.js |
+| Client | Vite, JavaScript, Tailwind CSS, React Router, Axios, Lucide React |
+| Server | JWT, bcryptjs, Zod, Helmet, express-rate-limit |
 | Persistence | MongoDB and Mongoose |
 | Tests | Vitest, Supertest, Testing Library, mongodb-memory-server |
+
+Framer Motion is listed in the client dependencies but is not currently used for application interactions.
 
 ## Architecture
 
@@ -144,11 +149,31 @@ npm test --workspace client
 npm run build --workspace client
 ```
 
-Latest verified results for this implementation: server **3 test files, 15 tests passed** (including MongoDB-backed registration/login, duplicate registration, report create/search/edit/delete and ownership, claim submission/authorization/approval/rejection, and matching); client **1 test file, 1 test passed** (registration validation); Vite production build succeeded. The backend integration suite uses an isolated in-memory MongoDB and does not use a developer database.
+**Automated results (Code0 run):** `npm test --workspace server` passed — 3 test files, 15 tests. Coverage includes matching score cases and MongoDB-backed registration/login, duplicate registration, report create/search/edit/delete and ownership checks, dashboard statistics/resolution, and claim submission/authorization/approval/rejection. `npm test --workspace client` passed — 1 test file, 1 registration-validation test. `npm run build --workspace client` succeeded. The backend workflow tests use an isolated in-memory MongoDB; they do not depend on a developer database.
+
+**Manual results (project owner):** frontend and backend startup; backend health endpoint; user registration; logout followed by login; and creation of a lost-item report. No other workflow is claimed as manually verified.
 
 ## Screenshots
 
-No browser screenshots have been captured in this session, so no mock image is presented as an application screenshot. Run the app with a configured MongoDB and demo data, then capture the landing page, dashboard, explore view, and match/claim flows here.
+These are the existing application captures in [`docs/screenshots`](docs/screenshots/). Captions describe the visible screen rather than infer a workflow was manually tested.
+
+### Dashboard
+
+![LostLink dashboard showing community statistics and a recent report](docs/screenshots/dashboard.png.png)
+
+### My reports
+
+![My reports page with a reported lost item and report actions](docs/screenshots/report-item.png.png)
+
+### Item details
+
+![Lost item detail page with location, date, category, and color](docs/screenshots/smart-matches.png.png)
+
+### Explore items
+
+![Explore items page showing search and category, report type, status, and location filters](docs/screenshots/claims.png.png)
+
+The current screenshot set does not include dedicated captures of the smart-matches or claim-review pages.
 
 ## Known limitations and future work
 
@@ -157,7 +182,7 @@ No browser screenshots have been captured in this session, so no mock image is p
 - The explore UI currently displays the first API page; backend pagination is available, but page controls are a follow-up.
 - A possible match is a ranking suggestion and may be incorrect; the report owner must review claims.
 - Production hosting, monitoring, and a managed MongoDB deployment are not configured.
-- The initial `npm install` reported 15 dependency vulnerabilities (6 moderate, 2 high, 7 critical). A package audit/fix was not run; review and resolve advisories before public deployment.
+- The recorded `npm install` reported 15 dependency vulnerabilities (6 moderate, 2 high, 7 critical). This is the install-time report, not a freshly run audit; the advisories remain unresolved and must be reviewed before public deployment.
 
 ## Code0 development notes
 
